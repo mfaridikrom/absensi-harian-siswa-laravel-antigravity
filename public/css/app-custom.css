@@ -1,0 +1,348 @@
+:root {
+    --navy-sidebar: #0f1e36;
+    --navy-sidebar-dark: #0a1526;
+    --navy-hover: #193054;
+    --accent-blue: #2563eb;
+    --accent-blue-dark: #1d4ed8;
+    --teal-header: #0d9488;
+    --teal-header-dark: #0f766e;
+    --weekend-pink: #ffe4e6;
+    --weekend-pink-header: #fecdd3;
+    --bg-content: #f4f7fb;
+}
+
+body {
+    font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-content);
+    color: #1e293b;
+}
+
+/* Sidebar Gelap Navy */
+.main-sidebar.sidebar-navy-custom {
+    background-color: var(--navy-sidebar) !important;
+    box-shadow: 2px 0 16px rgba(10, 21, 38, 0.18);
+}
+
+.sidebar-navy-custom .brand-link {
+    background-color: var(--navy-sidebar-dark) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    padding: 0.95rem 1rem;
+}
+
+.sidebar-navy-custom .user-panel {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar-navy-custom .nav-sidebar > .nav-item > .nav-link,
+.sidebar-navy-custom .nav-treeview > .nav-item > .nav-link {
+    color: #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 3px;
+    transition: all 0.15s ease;
+}
+
+.sidebar-navy-custom .nav-sidebar > .nav-item > .nav-link:hover,
+.sidebar-navy-custom .nav-treeview > .nav-item > .nav-link:hover {
+    background-color: var(--navy-hover) !important;
+    color: #ffffff !important;
+}
+
+.sidebar-navy-custom .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: var(--accent-blue) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    font-weight: 600;
+}
+
+.sidebar-navy-custom .nav-treeview > .nav-item > .nav-link.active {
+    background-color: rgba(37, 99, 235, 0.25) !important;
+    color: #93c5fd !important;
+    font-weight: 600;
+}
+
+.sidebar-navy-custom .nav-header {
+    color: #64748b !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Konten Terang & Kartu Putih Membulat Bayangan Lembut */
+.content-wrapper {
+    background-color: var(--bg-content) !important;
+}
+
+.main-header.navbar {
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 6px rgba(15, 30, 54, 0.04);
+}
+
+.card {
+    background: #ffffff;
+    border: none !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 18px rgba(15, 30, 54, 0.06) !important;
+    margin-bottom: 1.25rem;
+}
+
+.card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #eef2f6 !important;
+    border-top-left-radius: 14px !important;
+    border-top-right-radius: 14px !important;
+    padding: 0.95rem 1.25rem;
+}
+
+.card-title {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.02rem;
+}
+
+/* Aksen Biru */
+.btn-primary {
+    background-color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-blue-dark) !important;
+    border-color: var(--accent-blue-dark) !important;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.stat-card {
+    border-left: 4px solid var(--accent-blue) !important;
+}
+.stat-card.stat-hadir { border-left-color: #10b981 !important; }
+.stat-card.stat-sakit { border-left-color: #f59e0b !important; }
+.stat-card.stat-izin  { border-left-color: #0284c7 !important; }
+.stat-card.stat-alfa  { border-left-color: #ef4444 !important; }
+
+/* Header Tabel Teal/Hijau */
+.table-teal thead th {
+    background-color: var(--teal-header) !important;
+    color: #ffffff !important;
+    border-color: var(--teal-header-dark) !important;
+    font-weight: 600;
+    font-size: 0.86rem;
+    vertical-align: middle !important;
+}
+
+.table td {
+    vertical-align: middle !important;
+}
+
+/* Badge Status Berwarna */
+.badge-status {
+    display: inline-block;
+    padding: 0.35em 0.72em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+}
+.badge-hadir { background-color: #d1fae5; color: #065f46; }
+.badge-sakit { background-color: #fef3c7; color: #92400e; }
+.badge-izin  { background-color: #e0f2fe; color: #075985; }
+.badge-alfa  { background-color: #fee2e2; color: #991b1b; }
+.badge-belum { background-color: #f1f5f9; color: #475569; }
+
+/* Matriks Rekap Bulanan 1-31 & Kolom Akhir Pekan Merah Muda */
+.table-rekap-matrix th,
+.table-rekap-matrix td {
+    padding: 0.32rem 0.25rem !important;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.table-rekap-matrix td.col-nama,
+.table-rekap-matrix th.col-nama {
+    text-align: left !important;
+    min-width: 165px;
+    padding-left: 0.55rem !important;
+}
+
+.table-rekap-matrix th.col-weekend {
+    background-color: #e11d48 !important;
+    border-color: #be123c !important;
+    color: #ffffff !important;
+}
+
+.table-rekap-matrix td.col-weekend {
+    background-color: var(--weekend-pink) !important;
+}
+
+.table-rekap-matrix th.col-libur {
+    background-color: #db2777 !important;
+    color: #ffffff !important;
+}
+
+.table-rekap-matrix td.col-libur {
+    background-color: #fce7f3 !important;
+}
+
+.table-rekap-matrix td.col-invalid,
+.table-rekap-matrix th.col-invalid {
+    background-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
+}
+
+.kode-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.72rem;
+}
+.kode-H { background-color: #10b981; color: #ffffff; }
+.kode-S { background-color: #f59e0b; color: #ffffff; }
+.kode-I { background-color: #0284c7; color: #ffffff; }
+.kode-A { background-color: #ef4444; color: #ffffff; }
+
+/* Kalender Data Hari Libur */
+.calendar-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.calendar-table thead th {
+    background-color: var(--teal-header);
+    color: #ffffff;
+    text-align: center;
+    padding: 0.6rem;
+}
+
+.calendar-table thead th.cal-weekend-head {
+    background-color: #be123c;
+}
+
+.calendar-cell {
+    height: 92px;
+    vertical-align: top !important;
+    padding: 0.45rem !important;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.calendar-cell.cal-outside {
+    background-color: #f8fafc;
+    color: #94a3b8;
+}
+
+.calendar-cell.cal-weekend {
+    background-color: var(--weekend-pink);
+}
+
+.calendar-cell.cal-today {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: -2px;
+}
+
+.cal-day-num {
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+}
+
+.cal-holiday-pill {
+    display: block;
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-top: 3px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: normal;
+}
+.cal-holiday-nasional {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 3px solid #ef4444;
+}
+.cal-holiday-internal {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-left: 3px solid #2563eb;
+}
+
+/* Avatar Initials */
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    object-fit: cover;
+}
+
+/* Login Page */
+body.login-page-custom {
+    background: linear-gradient(135deg, #0f1e36 0%, #1e3a5f 55%, #0d9488 100%);
+    min-height: 100vh;
+}
+
+.login-card-custom {
+    border-radius: 16px !important;
+    box-shadow: 0 16px 40px rgba(10, 21, 38, 0.32) !important;
+}
+
+/* Print CSS */
+.print-only {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .main-sidebar,
+    .main-header,
+    .main-footer,
+    .no-print {
+        display: none !important;
+    }
+
+    .content-wrapper {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+        margin-bottom: 0 !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+    }
+}
