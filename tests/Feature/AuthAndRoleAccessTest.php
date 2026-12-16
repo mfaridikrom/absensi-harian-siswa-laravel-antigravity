@@ -57,6 +57,36 @@ class AuthAndRoleAccessTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_login_dibatasi_maksimal_lima_percobaan_per_menit_per_ip_dan_identitas(): void
+    {
+        for ($i = 1; $i <= 5; $i++) {
+            $this->from(route('login'))->post(route('login.submit'), [
+                'login' => 'admin@sekolah.sch.id',
+                'password' => 'password-salah',
+            ])->assertRedirect(route('login'));
+        }
+
+        // Percobaan ke-6 dari IP + email yang sama terkena rate limit berbahasa Indonesia
+        $blockedResponse = $this->from(route('login'))->post(route('login.submit'), [
+            'login' => 'admin@sekolah.sch.id',
+            'password' => 'password-salah',
+        ]);
+
+        $blockedResponse->assertRedirect(route('login'));
+        $blockedResponse->assertSessionHasErrors('login');
+
+        $pesanError = session('errors')->first('login');
+        $this->assertStringContainsString('Terlalu banyak percobaan login', $pesanError);
+
+        // Identitas berbeda dari IP yang sama masih dapat login normal
+        $otherResponse = $this->post(route('login.submit'), [
+            'login' => 'walikelas@sekolah.sch.id',
+            'password' => 'password',
+        ]);
+        $otherResponse->assertRedirect(route('dashboard'));
+        $this->assertAuthenticated();
+    }
+
     public function test_hak_akses_administrator_penuh(): void
     {
         $admin = User::where('username', 'admin')->firstOrFail();

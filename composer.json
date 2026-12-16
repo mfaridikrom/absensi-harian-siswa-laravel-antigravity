@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "mfaridikrom/aplikasi-absensi-harian-siswa",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Aplikasi Absensi Harian Siswa berbasis web untuk SD/MI, SMP/MTs, dan SMA/SMK menggunakan Laravel dan Bootstrap AdminLTE.",
+    "keywords": ["laravel", "aplikasi-absensi-harian-siswa", "absensi", "sekolah", "adminlte"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
