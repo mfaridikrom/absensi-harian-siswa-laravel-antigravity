@@ -3,12 +3,16 @@
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\ImportAbsensiController;
 use App\Http\Controllers\KelasAmpuController;
 use App\Http\Controllers\KetidakhadiranController;
 use App\Http\Controllers\Master\AdminController;
 use App\Http\Controllers\Master\GuruController;
+use App\Http\Controllers\Master\PenggunaController;
 use App\Http\Controllers\Master\SiswaController;
 use App\Http\Controllers\NotifikasiController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RekapitulasiController;
 use App\Http\Controllers\Sekolah\HariLiburController;
@@ -28,11 +32,32 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:login')
         ->name('login.submit');
+
+    // Daftar Akun Publik (default Wali Kelas menunggu persetujuan Admin)
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::get('/daftar', [AuthController::class, 'showRegister'])->name('daftar');
+    Route::post('/register', [AuthController::class, 'register'])
+        ->middleware('throttle:5,1')
+        ->name('register.submit');
+
+    // Google OAuth (Laravel Socialite)
+    Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+
+    // Lupa & Reset Kata Sandi bawaan Laravel
+    Route::get('/forgot-password', [PasswordResetController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLinkEmail'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
+Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Informasi Ketidakhadiran Siswa (hari ini)
@@ -42,6 +67,11 @@ Route::middleware('auth')->group(function () {
 
     // Master Data (Administrator)
     Route::prefix('master')->name('master.')->middleware('role:admin')->group(function () {
+        Route::get('pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
+        Route::patch('pengguna/{pengguna}/approve', [PenggunaController::class, 'approve'])->name('pengguna.approve');
+        Route::put('pengguna/{pengguna}', [PenggunaController::class, 'update'])->name('pengguna.update');
+        Route::delete('pengguna/{pengguna}', [PenggunaController::class, 'destroy'])->name('pengguna.destroy');
+
         Route::resource('siswa', SiswaController::class)->except(['create', 'show', 'edit']);
         Route::resource('guru', GuruController::class)->except(['create', 'show', 'edit']);
         Route::resource('admin', AdminController::class)->except(['create', 'show', 'edit']);
@@ -71,6 +101,14 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,wali_kelas,guru_piket,sekretaris')->group(function () {
         Route::get('/absensi', [AbsensiController::class, 'index'])->name('absensi.index');
         Route::post('/absensi', [AbsensiController::class, 'store'])->name('absensi.store');
+    });
+
+    // Import File Data Absensi Excel/CSV (Admin & Wali Kelas)
+    Route::prefix('import-absensi')->name('import-absensi.')->middleware('role:admin,wali_kelas')->group(function () {
+        Route::get('/', [ImportAbsensiController::class, 'index'])->name('index');
+        Route::get('/template', [ImportAbsensiController::class, 'downloadTemplate'])->name('template');
+        Route::post('/pratinjau', [ImportAbsensiController::class, 'preview'])->name('preview');
+        Route::post('/simpan', [ImportAbsensiController::class, 'commit'])->name('commit');
     });
 
     // Riwayat Absensi Sendiri (Siswa)

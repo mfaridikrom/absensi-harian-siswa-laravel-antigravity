@@ -27,6 +27,16 @@ class AbsensiPolicy
         return $user->canViewRekap((int) $kelas->id);
     }
 
+    public function importAny(User $user): bool
+    {
+        return $user->canImportAbsensi();
+    }
+
+    public function importKelas(User $user, Kelas $kelas): bool
+    {
+        return $user->canImportAbsensi((int) $kelas->id);
+    }
+
     public function viewOwnHistory(User $user): bool
     {
         return $user->isSiswa();

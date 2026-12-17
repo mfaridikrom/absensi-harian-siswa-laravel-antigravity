@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Notifications\ResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -18,8 +20,10 @@ class User extends Authenticatable
         'nama',
         'username',
         'email',
+        'google_id',
         'password',
         'role',
+        'is_approved',
         'foto',
     ];
 
@@ -32,7 +36,32 @@ class User extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'is_approved' => 'boolean',
         ];
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification((string) $token));
+    }
+
+    public static function generateUniqueUsername(string $seed): string
+    {
+        $base = Str::lower((string) preg_replace('/[^a-zA-Z0-9_]/', '_', trim($seed)));
+        $base = trim((string) preg_replace('/_+/', '_', $base), '_');
+        if ($base === '') {
+            $base = 'pengguna';
+        }
+        $base = Str::limit($base, 40, '');
+
+        $candidate = $base;
+        $counter = 1;
+        while (static::where('username', $candidate)->exists()) {
+            $candidate = $base . '_' . $counter;
+            $counter++;
+        }
+
+        return $candidate;
     }
 
     public function siswa(): HasOne
@@ -82,6 +111,8 @@ class User extends Authenticatable
     }
 
     /**
+     * Satu Wali Kelas hanya memegang satu kelas yang diampunya.
+     *
      * @return array<int>
      */
     public function managedKelasIds(): array
@@ -96,12 +127,9 @@ class User extends Authenticatable
                 return [];
             }
 
-            $ids = Kelas::where('wali_kelas_id', $guru->id)->pluck('id')->map(fn ($id) => (int) $id)->all();
-            if ($guru->kelas_id && ! in_array((int) $guru->kelas_id, $ids, true)) {
-                $ids[] = (int) $guru->kelas_id;
-            }
+            $kelasId = Kelas::where('wali_kelas_id', $guru->id)->value('id') ?? $guru->kelas_id;
 
-            return array_values(array_unique($ids));
+            return $kelasId ? [(int) $kelasId] : [];
         }
 
         if ($this->isSekretarisKelas()) {
@@ -119,7 +147,15 @@ class User extends Authenticatable
             return true;
         }
 
-        if ($this->isWaliKelas() || $this->isSekretarisKelas()) {
+        if ($this->isWaliKelas()) {
+            if ($kelasId === null) {
+                return true;
+            }
+
+            return in_array((int) $kelasId, $this->managedKelasIds(), true);
+        }
+
+        if ($this->isSekretarisKelas()) {
             $managedIds = $this->managedKelasIds();
 
             if ($kelasId === null) {
@@ -139,13 +175,28 @@ class User extends Authenticatable
         }
 
         if ($this->isWaliKelas()) {
-            $managedIds = $this->managedKelasIds();
-
             if ($kelasId === null) {
-                return count($managedIds) > 0;
+                return true;
             }
 
-            return in_array((int) $kelasId, $managedIds, true);
+            return in_array((int) $kelasId, $this->managedKelasIds(), true);
+        }
+
+        return false;
+    }
+
+    public function canImportAbsensi(?int $kelasId = null): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        if ($this->isWaliKelas()) {
+            if ($kelasId === null) {
+                return true;
+            }
+
+            return in_array((int) $kelasId, $this->managedKelasIds(), true);
         }
 
         return false;

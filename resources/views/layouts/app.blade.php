@@ -19,6 +19,7 @@
     $canSeeNotifikasi = $authUser && ($authUser->isAdmin() || $authUser->isWaliKelas() || $authUser->isGuruPiket());
     $unreadCount = $canSeeNotifikasi ? $authUser->unreadNotifications()->count() : 0;
     $recentNotifications = $canSeeNotifikasi ? $authUser->notifications()->limit(5)->get() : collect();
+    $pendingApprovalCount = ($authUser && $authUser->isAdmin()) ? \App\Models\User::where('is_approved', false)->count() : 0;
     $inisial = strtoupper(substr(trim($authUser->nama ?? 'U'), 0, 1));
 @endphp
 <div class="wrapper">
@@ -144,9 +145,23 @@
                                 <p>
                                     Master Data
                                     <i class="right fas fa-angle-left"></i>
+                                    @if ($pendingApprovalCount > 0)
+                                        <span class="badge badge-warning right mr-3">{{ $pendingApprovalCount }}</span>
+                                    @endif
                                 </p>
                             </a>
                             <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{{ route('master.pengguna.index') }}" class="nav-link {{ request()->routeIs('master.pengguna.*') ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>
+                                            Pengguna
+                                            @if ($pendingApprovalCount > 0)
+                                                <span class="right badge badge-warning">{{ $pendingApprovalCount }}</span>
+                                            @endif
+                                        </p>
+                                    </a>
+                                </li>
                                 <li class="nav-item">
                                     <a href="{{ route('master.siswa.index') }}" class="nav-link {{ request()->routeIs('master.siswa.*') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
@@ -248,6 +263,16 @@
                             <a href="{{ route('absensi.riwayat') }}" class="nav-link {{ request()->routeIs('absensi.riwayat') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-clipboard-list"></i>
                                 <p>Absensi</p>
+                            </a>
+                        </li>
+                    @endif
+
+                    <!-- Import Data Absensi (Admin & Wali Kelas) -->
+                    @if ($authUser->canImportAbsensi())
+                        <li class="nav-item">
+                            <a href="{{ route('import-absensi.index') }}" class="nav-link {{ request()->routeIs('import-absensi.*') ? 'active' : '' }}">
+                                <i class="nav-icon fas fa-file-import"></i>
+                                <p>Import Data</p>
                             </a>
                         </li>
                     @endif

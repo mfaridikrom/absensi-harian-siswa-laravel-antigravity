@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/app-custom.css') }}">
 </head>
 <body class="hold-transition login-page login-page-custom">
-<div class="login-box" style="width: 400px; max-width: 92vw;">
+<div class="login-box" style="width: 420px; max-width: 94vw;">
     <div class="text-center mb-3 text-white">
         <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2 shadow"
              style="width:58px;height:58px;background:#2563eb;font-size:1.5rem;">
@@ -24,6 +24,24 @@
     <div class="card login-card-custom">
         <div class="card-body login-card-body p-4" style="border-radius: 16px;">
             <p class="login-box-msg text-muted mb-3">Silakan masuk menggunakan akun Anda</p>
+
+            @if (session('success'))
+                <div class="alert alert-success py-2 text-sm">
+                    <i class="fas fa-check-circle mr-1"></i> {{ session('success') }}
+                </div>
+            @endif
+
+            @if (session('info'))
+                <div class="alert alert-info py-2 text-sm">
+                    <i class="fas fa-info-circle mr-1"></i> {{ session('info') }}
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger py-2 text-sm">
+                    <i class="fas fa-exclamation-circle mr-1"></i> {{ session('error') }}
+                </div>
+            @endif
 
             @if ($errors->any())
                 <div class="alert alert-danger py-2 text-sm">
@@ -52,8 +70,13 @@
                     </div>
                 </div>
 
-                <div class="form-group mb-3">
-                    <label for="password" class="text-sm font-weight-semibold text-dark">Kata Sandi</label>
+                <div class="form-group mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label for="password" class="text-sm font-weight-semibold text-dark mb-1">Kata Sandi</label>
+                        <a href="{{ route('password.request') }}" class="text-xs font-weight-semibold text-primary">
+                            Lupa kata sandi?
+                        </a>
+                    </div>
                     <div class="input-group">
                         <input type="password"
                                name="password"
@@ -69,7 +92,7 @@
                     </div>
                 </div>
 
-                <div class="row align-items-center mb-3">
+                <div class="row align-items-center mt-3 mb-3">
                     <div class="col-7">
                         <div class="icheck-primary">
                             <input type="checkbox" id="remember" name="remember" value="1">
@@ -85,6 +108,20 @@
                     </div>
                 </div>
             </form>
+
+            <div class="text-center my-3 position-relative">
+                <hr class="my-2">
+                <span class="px-2 bg-white text-muted text-xs" style="position:relative;top:-19px;">atau</span>
+            </div>
+
+            <a href="{{ route('auth.google') }}" class="btn btn-outline-danger btn-block font-weight-semibold mb-3" style="margin-top:-12px;">
+                <i class="fab fa-google mr-2"></i> Masuk dengan Google
+            </a>
+
+            <div class="text-center text-sm text-muted mb-0">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="font-weight-bold text-primary">Daftar Akun</a>
+            </div>
         </div>
     </div>
 </div>

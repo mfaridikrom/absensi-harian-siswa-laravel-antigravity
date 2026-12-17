@@ -20,8 +20,10 @@ class UserFactory extends Factory
             'nama' => fake()->name(),
             'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
+            'google_id' => null,
             'password' => static::$password ??= Hash::make('password'),
             'role' => 'siswa',
+            'is_approved' => true,
             'foto' => null,
             'remember_token' => Str::random(10),
         ];
@@ -30,5 +32,10 @@ class UserFactory extends Factory
     public function role(string $role): static
     {
         return $this->state(fn () => ['role' => $role]);
+    }
+
+    public function pending(): static
+    {
+        return $this->state(fn () => ['is_approved' => false]);
     }
 }
